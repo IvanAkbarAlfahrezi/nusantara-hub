@@ -1,0 +1,134 @@
+/* ==========================================================================
+   STYLE GLOBAL NEO-BRUTALISM (Referensi: Tema Playful Retro / Saweria)
+   ========================================================================== */
+
+.stApp {
+    background-color: #FDFBF7 !important;
+    color: #1E232A !important;
+    font-family: 'Courier New', Courier, monospace !important;
+}
+
+.nav-logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: #FF6B35;
+    text-shadow: 3px 3px 0px #1E232A;
+    font-family: 'Arial Black', Gadget, sans-serif;
+    letter-spacing: -1px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.nav-logo:hover {
+    transform: scale(1.02);
+    text-shadow: 5px 5px 0px #1E232A;
+}
+
+.huge-title {
+    font-size: 52px;
+    font-weight: 900;
+    color: #1E232A;
+    line-height: 1.1;
+    font-family: 'Arial Black', Gadget, sans-serif;
+    margin-bottom: 10px;
+}
+
+.highlight-pink { color: #FF2E93; }
+.highlight-orange { color: #FFAE34; }
+
+/* KOMPONEN KOTAK (BRUTAL CARD) */
+.brutal-card {
+    background-color: #FFFFFF;
+    border: 4px solid #1E232A !important;
+    box-shadow: 8px 8px 0px #1E232A !important;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+}
+
+.card-pink { background-color: #FFB7CE !important; }
+.card-tosca { background-color: #00C1A0 !important; }
+.card-orange { background-color: #FF9F66 !important; }
+
+/* RE-STYLE TOMBOL BAWAAN STREAMLIT */
+.stButton > button {
+    background-color: #FFF275 !important;
+    color: #1E232A !important;
+    font-weight: 900 !important;
+    border: 3px solid #1E232A !important;
+    box-shadow: 4px 4px 0px #1E232A !important;
+    border-radius: 4px !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    transition: all 0.1s ease !important;
+}
+
+.stButton > button:hover {
+    background-color: #FFDE4D !important;
+    border-color: #1E232A !important;
+    color: #1E232A !important;
+}
+
+/* RE-STYLE FORM INPUT TEXT BOX BAWAAN STREAMLIT */
+.stTextInput input {
+    background-color: #FFFFFF !important;
+    border: 3px solid #1E232A !important;
+    box-shadow: 4px 4px 0px #1E232A !important;
+    color: #1E232A !important;
+    font-weight: bold !important;
+    border-radius: 4px !important;
+    padding: 12px !important;
+}
+
+/* 💥 KODE NUKLIR: PAKSA SEMUA INPUT & LABEL HITAM PEKAT */
+[data-testid="stWidgetLabel"] p, 
+.stTextInput label p,
+div[data-testid="stRadio"] label,
+div[data-testid="stRadio"] span {
+    color: #1E232A !important;
+    font-weight: 900 !important;
+}
+
+/* 🧼 FIX TOTAL: PEMBERSIHAN BACKGROUND & TEKS ST.CHAT_INPUT */
+div[data-testid="stChatInputContainer"],
+div[data-testid="stChatInputContainer"] > div {
+    background-color: transparent !important;
+    background: transparent !important;
+    background-image: none !important;
+    border-top: none !important;
+}
+
+.stAppBottomBlocker {
+    background-color: transparent !important;
+}
+
+/* Styling Khusus Input Chat (Teks Putih di atas Hitam) */
+textarea[data-testid="stChatInputTextArea"] {
+    color: #FFFFFF !important; 
+    background-color: transparent !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    border: none !important;
+    caret-color: #FFFFFF !important;
+}
+
+textarea[data-testid="stChatInputTextArea"]::placeholder {
+    color: #CCCCCC !important;
+    opacity: 1 !important;
+}/* ==========================================================================
+   FIX WARNA TEKS SAAT MENGETIK DI CHAT INPUT
+   ========================================================================== */
+
+/* 1. Paksa warna teks yang diketik menjadi putih */
+textarea[data-testid="stChatInputTextArea"] {
+    color: #FFFFFF !important; /* Teks jadi putih agar kontras di atas hitam */
+    font-weight: 600 !important;
+    caret-color: #FFFFFF !important; /* Warna kursor ketikan juga putih */
+    background-color: transparent !important;
+    border: none !important;
+}
+
+/* 2. Pastikan placeholder juga terlihat jelas (abu terang) */
+textarea[data-testid="stChatInputTextArea"]::placeholder {
+    color: #A0A0A0 !important; 
+    opacity: 1 !important;
+}
