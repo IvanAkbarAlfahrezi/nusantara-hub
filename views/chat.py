@@ -165,29 +165,19 @@ def cari_di_data(kata_kunci, mode):
 def respon_bot(user_text):
     pesan = user_text.lower().strip()
     
+    if "last_topic" not in st.session_state:
+        st.session_state["last_topic"] = None
+
     ditemukan_kunci = None
     for kunci in DATA_NUSA.keys():
         if kunci in pesan:
             ditemukan_kunci = kunci
             break
     
-    # Simpan last_topic hanya jika ada kata kunci yang ditemukan
     if ditemukan_kunci:
         st.session_state["last_topic"] = ditemukan_kunci
     
-    # TARGET: hanya pakai last_topic jika input mengandung kata kunci pertanyaan
-    target = ditemukan_kunci
-    
-    # Jika tidak ada kata kunci, jangan pakai last_topic
-    if target is None:
-        # Cek apakah ini pertanyaan (bukan input acak)
-        if re.search(r'apa itu|jelaskan|aturan|cara main|kamu tau', pesan):
-            target = st.session_state.get("last_topic", None)
-        else:
-            # Input acak tanpa kata kunci → reset last_topic
-            st.session_state["last_topic"] = None
-            return "Maaf, saya tidak mengerti. Coba tanyakan:\n- 'Apa itu reog?'\n- 'Aturan main sepak bola?'"
-    
+    target = ditemukan_kunci if ditemukan_kunci else st.session_state["last_topic"]
     
     # Ucapan terima kasih
     if re.search(r'(terima kasih|makasih|thanks|thank you|thx|tq)', pesan, re.IGNORECASE):
