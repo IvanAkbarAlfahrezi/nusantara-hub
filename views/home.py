@@ -64,7 +64,7 @@ def render_home():
                     Chatbot siap memberikan aturan main, sejarah, hingga filosofi di balik setiap gerakan.
                 </p>
                 <ul style="margin-top: 15px; margin-bottom: 0;">
-                    <li>Aturan main lengkap dengan nomor</li>
+                    <li>Aturan main lengkap </li>
                     <li>Penjelasan detail dan mudah dipahami</li>
                     <li>Dilengkapi fakta unik dan sejarah</li>
                 </ul>
